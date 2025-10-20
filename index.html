@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soporte Técnico - Sistemas Operativos</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .header {
+      background-color: #0d47a1;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 100px;
+      margin-right: 10px;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn-contacto {
+      background-color: #ff9800;
+      color: #fff;
+      padding: 10px 15px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .btn-contacto:hover {
+      background-color: #fb8c00;
+    }
+
+    main {
+      background-color: #f5f5f5;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 0;
+    }
+
+    .containermain {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      width: 100%;
+    }
+
+    .intro {
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      max-width: 900px;
+      margin: 0 auto 40px auto;
+    }
+
+    .SistemaOp {
+      color: white;
+      background-color: #ff9800;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .intro p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .subtitulo {
+      text-align: center;
+      background-color: #0d47a1;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      font-size: 1.3rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .caso {
+      background-color: rgba(255, 255, 255, 0.9);
+      border-left: 6px solid #0d47a1;
+      margin-bottom: 20px;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .caso h3 {
+      margin-top: 0;
+      color: #0d47a1;
+    }
+
+    .respuesta {
+      margin-top: 10px;
+    }
+
+    .respuesta p {
+      margin: 6px 0;
+    }
+    
+    .imagen-servicio {
+      width: 60px;
+      height: 60px;
+      background-color: #e0e0e0;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .servicio-item {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    
+    .servicio-item h4 {
+      color: #0d47a1;
+      margin-bottom: 10px;
+    }
+    
+    .imagen-explicativa {
+      width: 100%;
+      max-width: 800px;
+      margin: 20px auto;
+      display: block;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .imagen-container {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .comparacion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 20px;
+    }
+    
+    .comparacion-col {
+      background-color: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .comparacion-col h3 {
+      color: #0d47a1;
+      margin-bottom: 20px;
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+    
+    .servicios-lista {
+      list-style-type: none;
+    }
+    
+    .servicios-lista li {
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      background-color: #f5f5f5;
+      display: flex;
+      align-items: center;
+    }
+    
+    .servicios-lista li:before {
+  
+      margin-right: 10px;
+      color: #4caf50;
+      font-weight: bold;
+    }
+    
+    .servicios-lista .exclusivo:before {
+   
+      color: #ff9800;
+    }
+    
+    .comparacion-intro {
+      text-align: center;
+      margin-bottom: 30px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+
+    .entornos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 20px;
+    }
+    
+    .entorno-item {
+      text-align: center;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .entorno-item img {
+      width: 100%;
+      height: 250px;
+    
+    }
+    
+    .conclusion {
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      margin-top: 40px;
+      text-align: center;
+    }
+    
+    .conclusion h3 {
+      color: #0d47a1;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+    
+    .conclusion p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #333;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    @media (max-width: 768px) {
+      .comparacion-grid,
+      .entornos-grid {
+        grid-template-columns: 1fr;
+      }
+      
+    
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <div style="width: 100px; height: 100px; background-color: #fff; ">
+          <img src="./045a40ae-3d42-43f6-96a4-1da1c7205c4e.png" alt="Logo de Soporte Técnico">
+        </div>
+        <h1>Soporte técnico</h1>
+      </div>
+      <nav class="navbar">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#faq">Preguntas Frecuentes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <a href="#contacto" class="btn-contacto">Solicitar Soporte</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="containermain">
+      
+      <div class="intro">
+        <div class="SistemaOp">
+          <h1>Sistema Operativo</h1>
+        </div>
+        <p>En esta sección se presentan ejemplos de usuarios con distintos problemas relacionados con el sistema operativo, junto con el servicio que interviene y cómo podrían solucionarlo.</p>
+      </div>
+
+      <div class="subtitulo">
+        <h2>💡 Situaciones de la vida diaria</h2>
+      </div>
+
+      <div class="caso">
+        <h3>Juan intenta abrir la cámara, pero aparece el mensaje: "Espacio insuficiente en el almacenamiento".</h3>
+        <div class="respuesta">
+          <p><strong>Servicio:</strong> Sistema de Archivos</p>
+          <p><strong>Solución:</strong> Borrar archivos innecesarios, vaciar la papelera o mover fotos y videos a la nube o a una memoria externa.</p>
+        </div>
+      </div>
+
+      <div class="caso">
+        <h3>Laura desbloquea su celular usando el reconocimiento facial.</h3>
+        <div class="respuesta">
+          <p><strong>Servicio:</strong> Seguridad</p>
+          <p><strong>Solución:</strong> Si falla el reconocimiento, puede registrar nuevamente su rostro o usar un método alternativo (PIN o patrón).</p>
+        </div>
+      </div>
+
+      <div class="caso">
+        <h3>Pedro activa el Bluetooth para enviarle una foto a su compañero.</h3>
+        <div class="respuesta">
+          <p><strong>Servicio:</strong> Conexiones</p>
+          <p><strong>Solución:</strong> Verificar que el Bluetooth esté activado en ambos dispositivos y que estén emparejados correctamente.</p>
+        </div>
+      </div>
+
+      <div class="caso">
+        <h3>Micaela recibe una notificación de actualización de WhatsApp.</h3>
+        <div class="respuesta">
+          <p><strong>Servicio:</strong> Gestión de Aplicaciones</p>
+          <p><strong>Solución:</strong> Abrir Play Store/App Store y actualizar la aplicación para mejorar su rendimiento y seguridad.</p>
+        </div>
+      </div>
+
+      <div class="caso">
+        <h3>El celular de Ana se queda sin batería después de varias horas de jugar a un videojuego.</h3>
+        <div class="respuesta">
+          <p><strong>Servicio:</strong> Gestión de Hardware</p>
+          <p><strong>Solución:</strong> Cargar el dispositivo, reducir el brillo, cerrar apps en segundo plano y activar el modo ahorro de energía.</p>
+        </div>
+      </div>
+
+      <div class="caso">
+        <h3>A Sofía le llega un correo electrónico y suena una alerta de notificación.</h3>
+        <div class="respuesta">
+          <p><strong>Servicio:</strong> Comunicación</p>
+          <p><strong>Solución:</strong> Configurar las notificaciones desde la app o el sistema si desea silenciarlas o cambiarlas.</p>
+        </div>
+      </div>
+
+      <div class="caso">
+        <h3>El celular de Tomás anda lento porque tiene muchas apps abiertas al mismo tiempo.</h3>
+        <div class="respuesta">
+          <p><strong>Servicio:</strong> Gestión de Aplicaciones</p>
+          <p><strong>Solución:</strong> Cerrar las apps que no se usan y reiniciar el dispositivo para liberar memoria RAM.</p>
+        </div>
+      </div>
+
+      <div class="caso">
+        <h3>Martín guarda un archivo de Word en la carpeta "Tareas" y luego la comparte por Google Drive.</h3>
+        <div class="respuesta">
+          <p><strong>Servicio:</strong> Sistema de Archivos y Conexiones</p>
+          <p><strong>Solución:</strong> Verificar que el archivo se haya guardado correctamente y que la conexión a internet esté activa para compartirlo.</p>
+        </div>
+      </div>
+
+    
+      <div class="subtitulo" style="margin-top: 50px;">
+        <h2>¿Cómo funciona el sistema operativo?</h2>
+      </div>
+
+      <div class="imagen-container">
+        <img src="./Captura de pantalla 2025-10-15 104805.png" alt="Diagrama que explica cómo funciona un sistema operativo" class="imagen-explicativa">
+      </div>
+      
+      <div class="subtitulo">
+        <h2>Servicios del Sistema Operativo</h2>
+      </div>
+
+      <div class="intro">
+        <p>Relacioná cada imagen con el servicio del sistema operativo que la gestiona.</p>
+        <p>Explicá de forma breve su funcionamiento.</p>
+      </div>
+
+      <div class="servicios-grid">
+        <div class="servicio-item">
+          <div class="imagen-servicio">🔋</div>
+          <h4>Batería</h4>
+          <div class="respuesta">
+            <p><strong>Servicio:</strong> Gestión de Hardware</p>
+            <p><strong>Función:</strong> Supervisa el consumo energético y administra los componentes para optimizar el rendimiento.</p>
+          </div>
+        </div>
+
+        <div class="servicio-item">
+          <div class="imagen-servicio">📶</div>
+          <h4>Wi-Fi</h4>
+          <div class="respuesta">
+            <p><strong>Servicio:</strong> Conexiones</p>
+            <p><strong>Función:</strong> Permite la comunicación entre dispositivos y el acceso a redes inalámbricas.</p>
+          </div>
+        </div>
+
+        <div class="servicio-item">
+          <div class="imagen-servicio">📁</div>
+          <h4>Carpeta</h4>
+          <div class="respuesta">
+            <p><strong>Servicio:</strong> Sistema de Archivos</p>
+            <p><strong>Función:</strong> Organiza y administra los datos almacenados en el dispositivo.</p>
+          </div>
+        </div>
+
+        <div class="servicio-item">
+          <div class="imagen-servicio">📷</div>
+          <h4>Cámara</h4>
+          <div class="respuesta">
+            <p><strong>Servicio:</strong> Gestión de Dispositivos</p>
+            <p><strong>Función:</strong> Controla el acceso y uso del hardware de la cámara por parte de las aplicaciones.</p>
+          </div>
+        </div>
+
+        <div class="servicio-item">
+          <div class="imagen-servicio">🔔</div>
+          <h4>Campana</h4>
+          <div class="respuesta">
+            <p><strong>Servicio:</strong> Comunicación</p>
+            <p><strong>Función:</strong> Gestiona las notificaciones y alertas del sistema y de las aplicaciones.</p>
+          </div>
+        </div>
+
+        <div class="servicio-item">
+          <div class="imagen-servicio">👆</div>
+          <h4>Huella Digital</h4>
+          <div class="respuesta">
+            <p><strong>Servicio:</strong> Seguridad</p>
+            <p><strong>Función:</strong> Protege el acceso al sistema mediante autenticación biométrica del usuario.</p>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="subtitulo" style="margin-top: 50px;">
+        <h2>Comparación: Sistemas Operativos Moviles y Computadoras</h2>
+      </div>
+
+      <div class="comparacion-intro">
+        <p>Aunque los sistemas operativos móviles (Android, iOS) y de computadora (Windows, macOS, Linux) comparten funciones básicas, existen diferencias importantes en los servicios que ofrecen debido a las distintas necesidades del dia a dia</p>
+      </div>
+
+      <div class="comparacion-grid">
+        <div class="comparacion-col">
+          <h3> Servicios Exclusivos de Teléfonos</h3>
+          <ul class="servicios-lista">
+            <li class="exclusivo">Gestión avanzada de batería y ahorro de energía</li>
+            <li class="exclusivo">Gestión de datos móviles (3G/4G/5G)</li>
+            <li class="exclusivo">Sensores específicos (acelerómetro, giroscopio, GPS)</li>
+            <li class="exclusivo">Llamadas telefónicas y mensajes SMS/MMS</li>
+            <li class="exclusivo">Gestión de tarjetas SIM y operadoras</li>
+            <li class="exclusivo">Modos de conectividad (avión, solo Wi-Fi)</li>
+            <li class="exclusivo">Sistemas de notificaciones push optimizadas</li>
+            <li class="exclusivo">Gestión táctil avanzada (multitouch, gestos)</li>
+            <li class="exclusivo">Biometría móvil (huella dactilar, reconocimiento facial)</li>
+            <li class="exclusivo">Optimización para pantallas pequeñas</li>
+          </ul>
+        </div>
+
+        <div class="comparacion-col">
+          <h3> Servicios Exclusivos de Computadoras</h3>
+          <ul class="servicios-lista">
+            <li class="exclusivo">Gestión de múltiples monitores</li>
+            <li class="exclusivo">Soporte para periféricos complejos (impresoras, escáneres)</li>
+            <li class="exclusivo">Sistemas de archivos avanzados (NTFS, APFS, ext4)</li>
+            <li class="exclusivo">Gestión de particiones de disco</li>
+            <li class="exclusivo">Soporte para aplicaciones empresariales complejas</li>
+            <li class="exclusivo">Virtualización y contenedores</li>
+            <li class="exclusivo">Servicios de red avanzados (servidores, FTP)</li>
+            <li class="exclusivo">Gestión de usuarios y permisos avanzados</li>
+            <li class="exclusivo">Soporte para teclado y mouse avanzados</li>
+            <li class="exclusivo">Sistemas de backup y recuperación complejos</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subtitulo" style="margin-top: 40px; background-color: #4caf50;">
+        <h2> Servicios Comunes a Ambos Sistemas</h2>
+      </div>
+
+      <div class="servicios-grid" style="margin-top: 30px;">
+        <div class="servicio-item">
+          <h4>Sistema de Archivos</h4>
+          <p>Gestión y organización de archivos y carpetas</p>
+        </div>
+
+        <div class="servicio-item">
+          <h4>Seguridad Básica</h4>
+          <p>Control de acceso y permisos de usuario</p>
+        </div>
+
+        <div class="servicio-item">
+          <h4>Conexiones de Red</h4>
+          <p>Gestión de Wi-Fi y conexiones básicas de red</p>
+        </div>
+
+        <div class="servicio-item">
+          <h4>Gestión de Aplicaciones</h4>
+          <p>Instalación, ejecución y cierre de aplicaciones</p>
+        </div>
+
+        <div class="servicio-item">
+          <h4>Notificaciones</h4>
+          <p>Sistema de alertas y notificaciones del sistema</p>
+        </div>
+
+        <div class="servicio-item">
+          <h4>Interfaz de Usuario</h4>
+          <p>Gestión de la interfaz gráfica y experiencia de usuario</p>
+        </div>
+      </div>
+
+      
+      <div class="subtitulo" style="margin-top: 50px;">
+        <h2>Entornos de Linux y Android Móvil</h2>
+      </div>
+
+      <div class="entornos-grid">
+        <div class="entorno-item">
+          <img src="./InstalacionPVT15_vheoxm.png" alt="Entorno de Linux">
+        </div>
+        
+        <div class="entorno-item">
+          <img src="./images (1).jpeg" alt="Entorno de Android Móvil">
+        </div>
+      </div>
+
+  
+      <div class="conclusion">
+        <h3>Conclusión</h3>
+        <p>“a traves de este analisis comprendimos que el sistema operativo es mucho mas que un programa. es el puente que une al usuario, las aplicaciones y el hardware.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
